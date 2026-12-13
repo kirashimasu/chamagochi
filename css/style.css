@@ -1,0 +1,149 @@
+/*
+  Style de la page autour du canvas.
+  Objectif : une page qui ne bouge JAMAIS (pas de scroll, pas de rebond,
+  pas de zoom, pas de sélection de texte, pas de menu « copier » à l'appui long).
+*/
+
+:root {
+  /* Couleur des bandes autour du jeu. Changée en JS selon la scène. */
+  --fond: #2a2530;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--fond);
+  overscroll-behavior: none;          /* pas de rebond */
+  -webkit-user-select: none;
+  user-select: none;                  /* pas de sélection */
+  -webkit-touch-callout: none;        /* pas de menu à l'appui long */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: fixed;                    /* empêche iOS de faire défiler la page */
+  inset: 0;
+  touch-action: none;                 /* aucun geste natif (zoom, scroll) sur la page */
+}
+
+#jeu {
+  position: absolute;
+  display: block;
+  /* Pixels nets : le canvas a déjà la résolution exacte de l'écran, mais on
+     le précise pour les cas où le navigateur rééchelonnerait quand même. */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: none;
+}
+
+/* Sonde des safe areas : invisible, ses paddings valent env(safe-area-inset-*) */
+#sonde-safe {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Champ de saisie invisible posé sur le champ dessiné dans le canvas
+   (le texte est affiché par le canvas en police pixel). */
+.saisie-cachee {
+  position: fixed;
+  z-index: 5;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px;           /* >= 16px sinon iOS zoome sur le champ */
+  -webkit-user-select: text;
+  user-select: text;
+  touch-action: manipulation;
+}
+.saisie-cachee::selection { background: transparent; }
+
+/* ------------------------------------------------------------------ */
+/* Mode debug (?debug) : outil de dev, pas besoin d'être pixel art.   */
+/* ------------------------------------------------------------------ */
+
+.dbg-fps,
+.dbg-bouton {
+  position: fixed;
+  z-index: 10;
+  font: 11px/1.2 ui-monospace, Menlo, Consolas, monospace;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 4px;
+}
+
+.dbg-fps {
+  top: calc(env(safe-area-inset-top) + 4px);
+  right: calc(env(safe-area-inset-right) + 4px);
+  padding: 2px 5px;
+  pointer-events: none;
+}
+
+.dbg-bouton {
+  top: calc(env(safe-area-inset-top) + 4px);
+  left: calc(env(safe-area-inset-left) + 4px);
+  padding: 4px 8px;
+  border: 0;
+  touch-action: manipulation;
+}
+
+.dbg-panneau {
+  position: fixed;
+  z-index: 11;
+  top: calc(env(safe-area-inset-top) + 30px);
+  left: calc(env(safe-area-inset-left) + 4px);
+  right: calc(env(safe-area-inset-right) + 4px);
+  max-height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 40px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 10px;
+  font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  color: #eee;
+  background: rgba(20, 18, 24, 0.94);
+  border-radius: 6px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.dbg-panneau[hidden] { display: none; }
+.dbg-panneau h3 { margin: 10px 0 4px; font-size: 12px; color: #f0a070; }
+.dbg-panneau h3:first-child { margin-top: 0; }
+.dbg-panneau button {
+  font: inherit;
+  margin: 2px 2px 2px 0;
+  padding: 5px 8px;
+  color: #fff;
+  background: #444;
+  border: 0;
+  border-radius: 4px;
+  touch-action: manipulation;
+}
+.dbg-panneau button.actif { background: #c8643c; }
+.dbg-panneau input[type="range"] { width: 55%; vertical-align: middle; }
+.dbg-panneau input[type="datetime-local"],
+.dbg-panneau textarea {
+  font: inherit;
+  font-size: 16px; /* >= 16px sinon iOS zoome sur le champ */
+  width: 100%;
+  box-sizing: border-box;
+  color: #111;
+}
+.dbg-panneau textarea { height: 70px; }
+.dbg-ligne { display: flex; align-items: center; gap: 6px; }
+.dbg-ligne label { width: 70px; }
+.dbg-infos { white-space: pre-wrap; color: #aaa; }

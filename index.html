@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!--
+    viewport :
+    - viewport-fit=cover : le jeu occupe tout l'écran, encoche comprise
+      (on se protège ensuite avec les safe areas en CSS/JS).
+    - maximum-scale=1 / user-scalable=no : bloque le zoom (complété par
+      touch-action en CSS et un blocage des gestes en JS, car iOS ignore
+      parfois ces réglages).
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Chamagochi</title>
+
+  <!-- PWA / écran d'accueil iOS -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Chamagochi">
+  <!-- black-translucent : la page passe sous la barre d'état (plein écran) -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#2a2530">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Le canvas d'affichage. Le jeu dessine dans un buffer 180×H, recopié ici agrandi. -->
+  <canvas id="jeu"></canvas>
+
+  <!-- Sonde invisible : sert à lire en JS la valeur des safe areas (encoche, barre d'accueil). -->
+  <div id="sonde-safe" aria-hidden="true"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

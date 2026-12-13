@@ -1,0 +1,21 @@
+{
+  "_doc": "Textes personnels de Kilian. Remplir les champs « À REMPLIR ». Attention : ce fichier sera lisible par qui fouille le site (GitHub Pages est public).",
+  "_aide": "{nom} = prénom du chat · {annee} = l'année · \n = retour à la ligne · \n\n = ligne vide. Pas d'emoji : la police connaît les lettres (avec les accents français), les chiffres, ♥ et la ponctuation courante (liste dans le README). Les longs messages se coupent tout seuls en pages.",
+
+  "noel": {
+    "titre": "Joyeux Noël !",
+    "message": "À REMPLIR : ton message de Noël."
+  },
+
+  "nouvel_an": {
+    "titre": "Bonne année {annee} !",
+    "message": "À REMPLIR : ton message de Nouvel An."
+  },
+
+  "secrets": {
+    "titre": "Un secret !",
+    "caresses_50": "À REMPLIR : message après 50 caresses.",
+    "minuit": "À REMPLIR : message si elle ouvre le jeu à minuit.",
+    "objet_decor": "À REMPLIR : message caché derrière le petit tableau."
+  }
+}

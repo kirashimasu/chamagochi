@@ -1,0 +1,8 @@
+# Ce dépôt est PUBLIC (GitHub Pages) : on n'y met que ce qui sert à jouer.
+# Restent seulement sur le PC : la doc, le brief, les maquettes, les outils.
+BRIEF.md
+README.md
+SPRITES.md
+maquettes/
+tools/
+.claude/

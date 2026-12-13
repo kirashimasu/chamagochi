@@ -1,0 +1,19 @@
+{
+  "_doc": "Commun à toutes les races. 'frames' = nombre prévu (utilisé par les placeholders ; avec un vrai PNG, le nombre est lu depuis sa largeur). 'duree' = ms par frame (un nombre, ou une liste d'une valeur par frame). Voir SPRITES.md.",
+  "taille": 32,
+  "animations": [
+    { "id": "idle_assis",  "frames": 4, "duree": 250, "boucle": true  },
+    { "id": "idle_couche", "frames": 4, "duree": 300, "boucle": true  },
+    { "id": "marche",      "frames": 6, "duree": 120, "boucle": true  },
+    { "id": "manger",      "frames": 4, "duree": 180, "boucle": true  },
+    { "id": "ronron",      "frames": 4, "duree": 200, "boucle": true  },
+    { "id": "bondir",      "frames": 6, "duree": 90,  "boucle": false },
+    { "id": "dormir",      "frames": 4, "duree": 400, "boucle": true  },
+    { "id": "boude",       "frames": 4, "duree": 300, "boucle": true  },
+    { "id": "affame",      "frames": 4, "duree": 220, "boucle": true  },
+    { "id": "toilette",    "frames": 6, "duree": 160, "boucle": true  },
+    { "id": "etirer",      "frames": 6, "duree": 150, "boucle": false },
+    { "id": "surpris",     "frames": 3, "duree": 120, "boucle": false },
+    { "id": "griffe",      "frames": 4, "duree": 100, "boucle": false }
+  ]
+}
