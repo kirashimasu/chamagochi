@@ -6,6 +6,8 @@
   placeholder dessiné en code. Liste et tailles : SPRITES.md §5.
 */
 
+import { CONFIG } from './config.js';
+
 import { GENERATEURS } from './placeholders-decor.js';
 
 // id → [chemin du PNG, largeur d'UNE frame, hauteur]
@@ -73,6 +75,7 @@ const charges = new Map(); // id → { image, l, h, frames, source }
 let promesse = null;
 
 function chargerImage(src) {
+  if (!CONFIG.fichiersPerso) return Promise.resolve(null); // pas de fichiers perso : on ne cherche rien
   return new Promise((ok) => {
     const img = new Image();
     img.onload = () => ok(img);

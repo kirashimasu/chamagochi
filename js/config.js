@@ -8,6 +8,13 @@ export const CONFIG = {
   // Nom affiché (le changer aussi dans manifest.webmanifest et index.html)
   nomDuJeu: 'Chamagochi',
 
+  // ---- Tes fichiers (dessins PNG, police, sons) ----
+  // false : le jeu ne cherche AUCUN fichier dans assets/ et utilise directement les
+  // dessins et sons faits en code. Démarrage instantané en ligne (sinon ~150 fichiers
+  // absents à demander au serveur, un par un : une quinzaine de secondes en 4G).
+  // Mets true dès que tu ajoutes un PNG ou un son dans assets/.
+  fichiersPerso: false,
+
   // ---- Écran (voir SPRITES.md §1) ----
   ecran: {
     largeur: 144,      // largeur logique fixe, en pixels de jeu (iPhone : 1 pixel de jeu ≈ 2,7 pt)

@@ -10,7 +10,7 @@
   Changer VERSION force le nettoyage des vieux caches.
 */
 
-const VERSION = 'v7';
+const VERSION = 'v8';
 const CACHE = 'petitchat-' + VERSION;
 
 // Fichiers mis en cache dès l'installation (le reste est mis en cache au fil de l'eau)

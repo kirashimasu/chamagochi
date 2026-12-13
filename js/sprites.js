@@ -33,6 +33,7 @@ export async function chargerDescription() {
 }
 
 function chargerImage(src) {
+  if (!CONFIG.fichiersPerso) return Promise.resolve(null); // pas de fichiers perso : on ne cherche rien
   return new Promise((ok) => {
     const img = new Image();
     img.onload = () => ok(img);
@@ -43,6 +44,7 @@ function chargerImage(src) {
 
 /** Lit un JSON (null s'il n'existe pas ou est illisible). */
 export async function lireJson(url) {
+  if (!CONFIG.fichiersPerso) return null;
   try {
     const rep = await fetch(url, { cache: 'no-cache' });
     if (!rep.ok) return null;

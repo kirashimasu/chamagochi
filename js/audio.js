@@ -15,6 +15,8 @@
   - le son peut être coupé dans les Réglages (sauvegardé dans etat.reglages.son).
 */
 
+import { CONFIG } from './config.js';
+
 // ------------------------------------------------------------------
 // Petits outils de synthèse
 // ------------------------------------------------------------------
@@ -192,6 +194,7 @@ class Lecteur {
 
   /** Cherche tes fichiers dans assets/sounds/ (en silence s'ils n'existent pas). */
   async chargerFichiers() {
+    if (!CONFIG.fichiersPerso) return; // pas de fichiers perso : sons synthétisés
     const ids = [...Object.keys(SONS), ...Object.keys(BOUCLES)];
     await Promise.all(ids.map(async (id) => {
       for (const ext of ['wav', 'mp3']) {

@@ -10,6 +10,8 @@
     copie teintée de la planche par couleur.
 */
 
+import { CONFIG } from './config.js';
+
 const CELL_L = 8;
 const CELL_H = 10;
 const INTERLIGNE = 11;
@@ -185,6 +187,7 @@ function planchePlaceholder() {
 
 /** Charge une image ; renvoie null si elle n'existe pas. */
 function chargerImage(src) {
+  if (!CONFIG.fichiersPerso) return Promise.resolve(null); // pas de fichiers perso : on ne cherche rien
   return new Promise((ok) => {
     const img = new Image();
     img.onload = () => ok(img);
